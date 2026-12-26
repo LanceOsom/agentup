@@ -11,6 +11,7 @@
 - [x] Confirm OpenCode standalone signer name (`Anomaly Innovations, Inc https://anoma.ly/`).
 - [ ] Recheck the sources in `docs/DESIGN.md` immediately before tagging a release.
 - [x] Offline GNU Windows Rust 1.100.1 tests (35 passed), with formatting and lint on the installed MSVC Rust toolchain. Two fresh GNU release builds match when PE timestamp insertion is disabled.
-- [ ] Hosted CI passes pinned MSVC Windows tests, lint, two clean release-build checksums with `/Brepro`, and the stated Rust minimum (local MSVC linker unavailable).
+- [x] Hosted CI passed pinned MSVC Windows tests, lint, two clean release-build checksums with `/Brepro`, and the stated Rust minimum.
+- [ ] Download the trusted main CI candidate artifact; independently verify both executable hashes, license and README against the release commit. Confirm the package contains only those two executables, SHA256SUMS.txt, LICENSE and README.md.
 - [ ] Decide on code signing or an explicitly unsigned pre-release; publish SHA-256 sums only with owner approval.
 - [x] Scan the source tree for personal paths and names (0 hits).
