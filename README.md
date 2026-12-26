@@ -11,9 +11,39 @@ Windows machine, including an idle/current-version check. No live executable rep
 by AgentUp has been verified; see [Limits](#limits).
 
 - No dependencies beyond the Rust standard library and Windows.
-- Only network use: reading the vendors' version pointers with Windows' `curl.exe`. No
-  telemetry, no AI model calls.
+- AgentUp itself reads only vendor version pointers over HTTPS with Windows' `curl.exe`.
+  Vendor update commands download their own replacements. No telemetry or AI model calls.
 - No resident process. Autostart is off until you turn it on.
+
+## Quick start (Windows x64, portable)
+
+1. Download the unsigned Windows x64 ZIP from [GitHub Releases](https://github.com/LanceOsom/agentup/releases).
+   Compare the ZIP's SHA-256 against the checksum published with that release before extracting.
+2. Extract both `.exe` files and `SHA256SUMS.txt` into a stable, user-owned folder such as
+   `%LOCALAPPDATA%\Programs\AgentUp`. No installer, administrator access or PATH changes are needed.
+   Keep both executables together; do not move the folder while autostart is enabled.
+3. Open PowerShell in the extracted folder and compare the executable digests with the published
+   checksums. A matching hash checks integrity, not publisher identity: the binaries are unsigned.
+   Stop on any mismatch or Windows security warning; don't bypass the warning. You can build from
+   the reviewed source instead.
+
+```powershell
+Set-Location "$env:LOCALAPPDATA\Programs\AgentUp"  # use your actual folder if different
+Get-FileHash -Algorithm SHA256 -LiteralPath .\agentup.exe, .\agentupw.exe
+Get-Content -LiteralPath .\SHA256SUMS.txt
+.\agentup.exe scan
+.\agentup.exe check
+```
+
+`scan` inventories copies; `check` previews updates without applying them. Once you have reviewed
+that output, autostart is optional:
+
+```powershell
+.\agentup.exe autostart print
+.\agentup.exe autostart enable
+```
+
+Disable autostart with `.\agentup.exe autostart disable` before moving or removing the program.
 
 ## Build
 
@@ -40,15 +70,15 @@ verification; it does not automatically publish them.
 ## Use
 
 ```powershell
-agentup scan
+.\agentup.exe scan
 ```
 
 ```powershell
-agentup check
+.\agentup.exe check
 ```
 
 ```powershell
-agentup run
+.\agentup.exe run
 ```
 
 | Command | What it does |
@@ -145,7 +175,7 @@ State and a size-capped log are kept in the same folder. Your user folder is wri
 ## Uninstall
 
 ```powershell
-agentup autostart disable
+.\agentup.exe autostart disable
 ```
 
 Then delete the two programs and `%LOCALAPPDATA%\agentup`.
