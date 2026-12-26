@@ -32,7 +32,10 @@ on the same Windows runner. For the pinned MSVC CI build, the linker gets `/Brep
 with a GNU toolchain the equivalent release option is `-Wl,--no-insert-timestamp`
 (pass either through `RUSTFLAGS=-C link-arg=...`). On one Windows GNU toolchain, two
 fresh release builds have matched byte-for-byte with that flag. Reproducibility across
-different Windows/SDK/compiler versions is not claimed; hosted MSVC CI is not yet verified.
+different Windows/SDK/compiler versions is not claimed. Hosted Windows CI has passed
+MSVC Rust 1.100.1 and the stated Rust 1.80.0 minimum, including two matching MSVC release
+builds with `/Brepro`. CI retains candidates built on the trusted main branch for manual
+verification; it does not automatically publish them.
 
 ## Use
 

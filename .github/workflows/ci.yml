@@ -47,6 +47,32 @@ jobs:
           $checksums | Tee-Object -FilePath 'target/SHA256SUMS.txt'
           '## Verified release SHA-256 (unsigned; not published)' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
           $checksums | ForEach-Object { "- ``$_``" } | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Assemble verified unsigned release package
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = 'target/release-package'
+          if (Test-Path -LiteralPath $package) { throw 'Release package already exists' }
+          New-Item -ItemType Directory -Path $package | Out-Null
+          foreach ($name in @('agentup.exe', 'agentupw.exe')) {
+            Copy-Item -LiteralPath "target/repro-a/release/$name" -Destination $package
+          }
+          Copy-Item -LiteralPath 'target/SHA256SUMS.txt', 'LICENSE', 'README.md' -Destination $package
+          $expected = @(Get-Content -LiteralPath "$package/SHA256SUMS.txt")
+          if ($expected.Count -ne 2) { throw 'Unexpected checksum file' }
+          foreach ($name in @('agentup.exe', 'agentupw.exe')) {
+            $sha = (Get-FileHash -Algorithm SHA256 -LiteralPath "$package/$name").Hash.ToLowerInvariant()
+            if ($expected -cnotcontains "$sha  $name") { throw "Package checksum mismatch: $name" }
+          }
+          if (@(Get-ChildItem -LiteralPath $package -File).Count -ne 5) { throw 'Unexpected package contents' }
+      - name: Retain unsigned candidate for manual verification
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: agentup-${{ github.sha }}-windows-x64-unsigned
+          path: target/release-package/
+          if-no-files-found: error
+          retention-days: 7
   msrv:
     runs-on: windows-latest
     timeout-minutes: 15
