@@ -1,0 +1,18 @@
+[package]
+name = "agentup"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Fail-closed, idle-only updater for coding-agent CLIs on Windows"
+license = "MIT"
+readme = "README.md"
+publish = false
+
+[dependencies]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
