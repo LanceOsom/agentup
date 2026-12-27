@@ -15,6 +15,10 @@ by AgentUp has been verified; see [Limits](#limits).
   Vendor update commands download their own replacements. No telemetry or AI model calls.
 - No resident process. Autostart is off until you turn it on.
 
+![AgentUp scan lists each copy, check waits while you use the computer, and autostart is turned on by choice](assets/agentup-demo.gif)
+
+*Illustration. Output follows the format in the source; versions and paths are examples.*
+
 ## Quick start (Windows x64, portable)
 
 1. Download the unsigned Windows x64 ZIP from [GitHub Releases](https://github.com/LanceOsom/agentup/releases).
